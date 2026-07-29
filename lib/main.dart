@@ -1,9 +1,18 @@
+import 'dart:async';
+import 'dart:developer' as dev;
 import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
 import 'screens/home_shell.dart';
 
 void main() {
-  runApp(const AppAseguramiento());
+  FlutterError.onError = (details) {
+    dev.log('FLUTTER_ERROR: ${details.exceptionAsString()}\n${details.stack}');
+  };
+  runZonedGuarded(() {
+    runApp(const AppAseguramiento());
+  }, (error, stack) {
+    dev.log('ZONE_ERROR: $error\n$stack');
+  });
 }
 
 class AppAseguramiento extends StatelessWidget {
